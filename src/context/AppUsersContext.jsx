@@ -11,8 +11,8 @@ export const AppUsersProvider = ({ children }) => {
   }, [appUsers])
 
   const [currentUser, setCurrentUser] = useState(JSON.parse(localStorage.getItem('currentUser')) || null)
-  // exemplo do objeto currentUser:
   /* 
+    // exemplo do objeto currentUser:
     {
       id: 1,
       username: 'taverNf',
@@ -132,5 +132,10 @@ export const AppUsersProvider = ({ children }) => {
     setCurrentUser({ ...currentUser, cart: { items: newCartItems, totalPrice: newTotalPrice } })
   }
 
-  return <AppUsersContext.Provider value={{ currentUser, appUsers, handleCreateUser, handleLogin, handleLogout, handleAddToCart, handleRemoveFromCart }} >{children}</AppUsersContext.Provider>
+  function handlePayCart() {
+    alert('compra realizada! agradecemos pela sua escolha e desejamos um bom uso do produto!')
+    setCurrentUser({ ...currentUser, cart: { items: [], totalPrice: 0 } })
+  }
+
+  return <AppUsersContext.Provider value={{ currentUser, appUsers, handleCreateUser, handleLogin, handleLogout, handleAddToCart, handleRemoveFromCart, handlePayCart }} >{children}</AppUsersContext.Provider>
 }

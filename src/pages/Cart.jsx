@@ -5,15 +5,18 @@ import CartCard from '../components/CartCard'
 import Header from '../components/Header'
 import './Cart.css'
 import { Tag } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 export default function Cart() {
-  const { currentUser } = useContext(AppUsersContext)
+  const { currentUser, handlePayCart } = useContext(AppUsersContext)
   const { cart } = currentUser
   const { items, totalPrice } = cart
 
+  const navigate = useNavigate()
+
   useEffect(() => {
     if (totalPrice === 0) setTotalPriceDisplay((0).toFixed(2))
-  } ,[totalPrice])
+  }, [totalPrice])
 
   const [discountInputValue, setDiscountInputValue] = useState('')
   const [totalPriceDisplay, setTotalPriceDisplay] = useState(totalPrice.toFixed(2))
@@ -47,6 +50,11 @@ export default function Cart() {
     alert(`cupom utilizado! você garantiu 10% de desconto na sua compra`)
   }
 
+  function handleBuy() {
+    handlePayCart()
+    navigate('/')
+  }
+
   return (
     <>
       <Header />
@@ -73,7 +81,7 @@ export default function Cart() {
               <button id="applyDiscount" onClick={handleApplyDiscount}>Aplicar</button>
             </div>
             <p id="discountCodeAvailable">Cupom disponível: <span>APP10</span></p>
-            <button id="pay">Finalizar compra</button>
+            <button id="pay" onClick={handleBuy}>Finalizar compra</button>
           </div>
         </section>
       </main>
