@@ -1,18 +1,22 @@
 import { useContext, useState } from 'react'
 import { AppUsersContext } from '../context/AppUsersContext'
 import { Search, User, ShoppingCart } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Logo from '../images/logo.png'
 import './Header.css'
 
 export default function Header({ searchBar, onSearch }) {
   const { currentUser, handleLogout } = useContext(AppUsersContext)
 
+  const navigate = useNavigate()
+
   const [search, setSearch] = useState('')
 
   const [showingOptions, setShowingOptions] = useState(false)
 
-  // const cartLength = currentUser ? currentUser.cart.items.length : null
+  const cartLength = currentUser ? currentUser.cart.items.length : null
+
+  const cartButtonNavigation = currentUser ? '/cart' : '/login'
 
   function handleClearSearch() {
     setSearch('')
@@ -21,6 +25,11 @@ export default function Header({ searchBar, onSearch }) {
 
   function handleToggleOptions() {
     setShowingOptions(prev => !prev)
+  }
+
+  function handleCallLogout(user) {
+    handleLogout(user)
+    navigate('/')
   }
 
   return (
@@ -55,8 +64,10 @@ export default function Header({ searchBar, onSearch }) {
 
         <div id="buttonBox">
           <div id="cart">
-            {/* {cartLength > 0 && <p>{cartLength}</p>} */}
-            <ShoppingCart strokeWidth={1.5} color={'#333'} className="icon" />
+            {cartLength > 0 && <p id="cartLength">{cartLength}</p>}
+            <Link to={cartButtonNavigation}>
+              <ShoppingCart strokeWidth={1.5} color={'#333'} className="icon" />
+            </Link>
           </div>
 
           {currentUser &&
@@ -65,7 +76,7 @@ export default function Header({ searchBar, onSearch }) {
                 <p className="username">{currentUser.username}</p>
                 {showingOptions &&
                   <div id="userOptions">
-                    <button id="logout" onClick={handleLogout}>Sair</button>
+                    <button id="logout" onClick={handleCallLogout}>Sair</button>
                   </div>
                 }
               </div>

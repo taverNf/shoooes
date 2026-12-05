@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState } from 'react'
+import { PRODUCTS_DATA } from '../utils/data.js'
 
 export const AppUsersContext = createContext()
 
@@ -6,16 +7,42 @@ export const AppUsersProvider = ({ children }) => {
   const [appUsers, setAppUsers] = useState(JSON.parse(localStorage.getItem('appUsers')) || [])
 
   useEffect(() => {
-    localStorage.setItem('appUsers', JSON.stringify(appUsers)),
-    [appUsers]
-  })
+    localStorage.setItem('appUsers', JSON.stringify(appUsers))
+  }, [appUsers])
 
   const [currentUser, setCurrentUser] = useState(JSON.parse(localStorage.getItem('currentUser')) || null)
+  // exemplo do objeto currentUser:
+  /* 
+    {
+      id: 1,
+      username: 'taverNf',
+      email:'tavernf@gmail.com',
+      password:'123456',
+      cart: {
+        items: [
+        { id: 12, quantity: 4, color: "lilac", size: 36 },
+        { id: 23, quantity: 7, color: "blue", size: 43 }
+          ],
+        totalPrice: 67.67
+      }
+      favorited: [ 28, 04 ] // id do produto
+    }
+  */
 
   useEffect(() => {
-    localStorage.setItem('currentUser', JSON.stringify(currentUser)),
-    [currentUser]
-  })
+    localStorage.setItem('currentUser', JSON.stringify(currentUser))
+    if (currentUser) updateAppUsers()
+  }, [currentUser])
+
+  function updateAppUsers() {
+    const currAppUsers = [...appUsers]
+    const currUserIndex = currAppUsers.findIndex(user => user.id === currentUser.id)
+    currAppUsers.splice(currUserIndex, 1)
+    currAppUsers.push(currentUser)
+    setAppUsers(currAppUsers)
+    console.log(currentUser)
+    console.log(currAppUsers)
+  }
 
   function handleCreateUser(username, email, password) {
     if (!username.trim() || !email.trim() || !password.trim()) { alert("preencha todos os campos"); return }
@@ -71,5 +98,39 @@ export const AppUsersProvider = ({ children }) => {
     if (confirmed) { alert(`até mais, ${currentUser.username}!`); setCurrentUser(null); return }
   }
 
-  return <AppUsersContext.Provider value={{ appUsers, handleCreateUser, handleLogin, handleLogout, currentUser }} >{children}</AppUsersContext.Provider>
+  function handleAddToCart(reqProduct) {
+    const { id, color, size, quantity } = reqProduct
+    if (!id || !color || !size || !quantity) { alert('preencha todos os campos'); return }
+
+    const productData = PRODUCTS_DATA.find(item => item.id === id)
+
+    const currentCart = currentUser.cart
+
+    const productDataPrice = productData.price * quantity
+    const price = productDataPrice + currentCart.totalPrice
+    const formatedPrice = Number(price.toFixed(2))
+
+    const product = {...reqProduct, totalPrice: productDataPrice}
+
+    alert('produto adicionado ao carrinho')
+    
+    setCurrentUser({ ...currentUser, cart: { items: [...currentCart.items, product], totalPrice: formatedPrice } })
+  }
+
+  function handleRemoveFromCart(productId) {
+    const confirmRemove = confirm('deseja remover o item do carrinho?')
+    if (!confirmRemove) return
+
+    const productToRemove = currentUser.cart.items.find(item => item.id === productId)
+    const productIndex = currentUser.cart.items.indexOf(productToRemove)
+    
+    const newCartItems = [...currentUser.cart.items]
+    newCartItems.splice(productIndex, 1)
+    
+    const newTotalPrice = currentUser.cart.totalPrice - productToRemove.totalPrice
+
+    setCurrentUser({ ...currentUser, cart: { items: newCartItems, totalPrice: newTotalPrice } })
+  }
+
+  return <AppUsersContext.Provider value={{ currentUser, appUsers, handleCreateUser, handleLogin, handleLogout, handleAddToCart, handleRemoveFromCart }} >{children}</AppUsersContext.Provider>
 }

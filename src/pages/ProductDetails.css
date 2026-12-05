@@ -1,4 +1,4 @@
-main {
+#detailsMain {
   display: flex;
   flex-direction: row;
   gap: 160px;
@@ -165,7 +165,7 @@ main {
 
       color: #333;
       background-color: #f5f5f5;
-      border: 1px solid transparent;
+      border: 2px solid transparent;
       border-radius: 8px;
 
       cursor: pointer;
@@ -183,7 +183,7 @@ main {
       }
 
       &.active {
-        border-color: #333;
+        border-color: #E7623E;
       }
     }
   }
@@ -200,7 +200,7 @@ main {
       width: min-content;
 
       background-color: #f5f5f5;
-      border: 1px solid #999;
+      border: 2px solid #999;
       border-radius: 32px;
 
       overflow: hidden;

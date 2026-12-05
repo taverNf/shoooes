@@ -5,6 +5,7 @@ import App from './App.jsx'
 import ProductDetails from './pages/ProductDetails.jsx'
 import Login from './pages/Login.jsx'
 import SignUp from './pages/SignUp.jsx'
+import Cart from './pages/Cart.jsx'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { AppUsersProvider } from './context/AppUsersContext.jsx'
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
   {path: '/produto/:id', element: <ProductDetails />},
   {path: '/login', element: <Login />},
   {path: '/signup', element: <SignUp />},
+  {path: '/cart', element: <Cart />},
 ])
 
 createRoot(document.getElementById('root')).render(

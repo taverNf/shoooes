@@ -1,18 +1,26 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { PRODUCTS_DATA } from '../utils/data'
 import { Heart, ShoppingCart, Star } from 'lucide-react'
 import Header from '../components/Header'
 import './ProductDetails.css'
+import { AppUsersContext } from '../context/AppUsersContext'
 
 export default function ProductDetails() {
+  // COLETAR DADOS DO PRODUTO
+  const { id } = useParams()
+  const product = PRODUCTS_DATA.find(item => item.id == id)
+
   // STATES
-  const [quantity, setQuantity] = useState(1)
+  const [productProperty, setProductProperty] = useState({
+    id: product.id,
+    quantity: 1,
+    color: product.colors[0],
+    size: null
+  })
   
   // CONSTANTES
-  const { id } = useParams()
-  
-  const product = PRODUCTS_DATA.find(item => item.id == id)
+  const { currentUser, handleAddToCart } = useContext(AppUsersContext)
 
   const stars = Array(Math.round(product.rating)).fill("#ffcc4a")
   const greyStars = Array(Math.round(5 - stars.length)).fill("#ccc")
@@ -26,13 +34,15 @@ export default function ProductDetails() {
 
   // FUNÇÕES
   function handleSumQuantity() {
-    if (quantity == 10) return
-    setQuantity(prev => prev + 1)
+    if (productProperty.quantity === 10) return
+    const newQuantity = productProperty.quantity++
+    setProductProperty({...productProperty, newQuantity})
   }
-
+  
   function handleSubQuantity() {
-    if (quantity == 1) return
-    setQuantity(prev => prev - 1)
+    if (productProperty.quantity === 1) return
+    const newQuantity = productProperty.quantity--
+    setProductProperty({ ...productProperty, newQuantity })
   }
 
   function checkColors(color) {
@@ -41,11 +51,21 @@ export default function ProductDetails() {
     return color
   }
 
+  function handleChangeProperty(property, value) {
+    if (property === 'color') { setProductProperty({ ...productProperty, color: value }); return }
+    if (property === 'size') { setProductProperty({ ...productProperty, size: value }); return }
+  }
+
+  function handleClickAddToCart() {
+    if (currentUser) { handleAddToCart(productProperty); return }
+    if (!currentUser) { alert('entre em uma conta para continuar sua compra'); return }
+  }
+
   // INTERFACE
   return (
     <>
       <Header />
-      <main>
+      <main id="detailsMain">
         <section id="imgColumn">
           <div id="imgBox">
             <img src={product.image} alt="" />
@@ -59,8 +79,8 @@ export default function ProductDetails() {
 
           <div id="rating">
             <div id="starsBox">
-              {stars.map(star => <Star fill={star} strokeWidth={0} />)}
-              {greyStars.map(star => <Star fill={star} strokeWidth={0} />)}
+              {stars.map(star => <Star key={star} fill={star} strokeWidth={0} />)}
+              {greyStars.map(star => <Star key={star} fill={star} strokeWidth={0} />)}
             </div>
             <p>{product.rating} | {product.reviewCount} avaliações</p>
           </div>
@@ -89,7 +109,7 @@ export default function ProductDetails() {
                 const checkedColor = checkColors(color)
 
                 return (
-                  <li key={color} id="color" className="detailsListItem">
+                  <li key={color} id="color" className={productProperty.color == color ? "detailsListItem active" : "detailsListItem"} onClick={() => handleChangeProperty('color', color)}>
                     <div id="ball" style={{ backgroundColor: checkedColor }}></div>
                     {color}
                   </li>
@@ -101,7 +121,7 @@ export default function ProductDetails() {
           <div id="sizesBox" className="detailsBox">
             <h4>Tamanhos disponíveis:</h4>
             <ul id="sizeList" className="detailsList">
-              {product.sizes.map(size => <li key={size} id="size" className="detailsListItem">{size}</li>)}
+              {product.sizes.map(size => <li key={size} id="size" className={productProperty.size == size ? "detailsListItem active" : "detailsListItem"} onClick={() => handleChangeProperty('size', size)}>{size}</li>)}
             </ul>
           </div>
 
@@ -109,13 +129,13 @@ export default function ProductDetails() {
             <h4>Quantidade:</h4>
             <div id="quantityCounter">
               <button className="quantityBtn" onClick={handleSubQuantity}>-</button>
-              <p>{quantity}</p>
+              <p>{productProperty.quantity}</p>
               <button className="quantityBtn" onClick={handleSumQuantity}>+</button>
             </div>
           </div>
 
           <div id="actionsBox">
-            <button id="addToCart"><ShoppingCart color={"#fff"} /> Adicionar ao carrinho</button>
+            <button id="addToCart" onClick={() => handleClickAddToCart()}><ShoppingCart color={"#fff"} /> Adicionar ao carrinho</button>
             <button id="favorite"><Heart color={"#333"} /> Favoritar item</button>
           </div>
 

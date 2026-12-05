@@ -1,19 +1,20 @@
 section {
-  margin: 5rem auto;
+  margin: 80px auto;
   width: 90%;
-  padding: 0 3rem;
+  padding: 0 48px;
 }
 
 h2 {
-  font-size: 2rem;
+  font-size: 32px;
+  color: #333;
 }
 
 ul{
-  margin-top: 2rem;
+  margin-top: 32px;
 
   display: flex;
   justify-content: start;
   align-items: stretch;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: 32px;
 }

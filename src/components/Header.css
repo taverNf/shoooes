@@ -135,7 +135,7 @@
   width: auto;
 
   display: flex;
-  gap: 16px;
+  gap: 20px;
 
   & .icon {
     height: 44px;
@@ -145,10 +145,11 @@
 
   & #cart, #user {
     height: 44px;
-    width: auto;
+    width: min-content;
 
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     
     border-radius: 8px;
@@ -158,6 +159,29 @@
   }
   
   & #cart {
+    position: relative;
+
+    & #cartLength {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 12px;
+
+      background-color: #e7623e;
+      color: #fff;
+      border-radius: 18px;
+    }
+
+    & .icon {
+      margin-top: 6px;
+    }
     
     &:hover {
       background-color: #f5f5f5;
