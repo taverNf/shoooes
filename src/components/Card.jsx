@@ -1,18 +1,22 @@
 import { Link } from 'react-router-dom'
 import './Card.css'
+import notFoundImage from '../images/img_notfound.png'
+import { useState } from 'react'
 
 export default function Card({ id, brand, name, price, salePrice, isInStock, image }) {
   const priceFormatado = salePrice
     ? salePrice.toString().replace('.', ',')
     : price.toString().replace('.', ',')
 
+  const [imageSrc, setImageSrc] = useState(image || notFoundImage)
+
   return (
     <div id="card">
       <img
-        src={image}
-        alt={`Imagem do name ${name}`}
+        src={imageSrc}
+        alt={`Imagem do produto ${name}`}
+        onError={() => setImageSrc(notFoundImage)}
         id="productImg"
-        lazyloading
       />
 
       <div id="productDetails">

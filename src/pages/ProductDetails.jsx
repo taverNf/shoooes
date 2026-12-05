@@ -5,6 +5,7 @@ import { Heart, ShoppingCart, Star } from 'lucide-react'
 import Header from '../components/Header'
 import './ProductDetails.css'
 import { AppUsersContext } from '../context/AppUsersContext'
+import notFoundImage from '../images/img_notfound.png'
 
 export default function ProductDetails() {
   // COLETAR DADOS DO PRODUTO
@@ -18,6 +19,8 @@ export default function ProductDetails() {
     color: product.colors[0],
     size: null
   })
+
+  const [imageSrc, setImageSrc] = useState(product.image || notFoundImage)
   
   // CONSTANTES
   const { currentUser, handleAddToCart } = useContext(AppUsersContext)
@@ -30,7 +33,6 @@ export default function ProductDetails() {
 
   const installmentPrice = product.salePrice ? product.salePrice / 12 : product.price / 12
   const formatedInstallmentPrice = installmentPrice.toFixed(2).toString().replace(".", ",")
-  
 
   // FUNÇÕES
   function handleSumQuantity() {
@@ -68,7 +70,7 @@ export default function ProductDetails() {
       <main id="detailsMain">
         <section id="imgColumn">
           <div id="imgBox">
-            <img src={product.image} alt="" />
+            <img src={imageSrc} alt={`Imagem do produto ${product.name}`} onError={() => setImageSrc(notFoundImage)} />
           </div>
         </section>
 
