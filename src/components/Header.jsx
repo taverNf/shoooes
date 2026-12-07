@@ -52,6 +52,7 @@ export default function Header({ searchBar, onSearch }) {
               id="searchInput"
               value={search}
               onChange={e => setSearch(e.target.value)}
+              maxLength={20}
             />
             <Search
               color={'#fff'}
@@ -72,8 +73,8 @@ export default function Header({ searchBar, onSearch }) {
 
           {currentUser &&
               <div id="user" onClick={handleToggleOptions}>
-                <User strokeWidth={1.5} color={'#333'} className="icon" />      
                 <p className="username">{currentUser.username}</p>
+                <User strokeWidth={1.5} color={'#333'} className="icon" />      
                 {showingOptions &&
                   <div id="userOptions">
                     <button id="logout" onClick={handleCallLogout}>Sair</button>

@@ -8,7 +8,8 @@ export default function Products({ searchFilter }) {
     const isFilteredProduct =
       product.name.toLowerCase().includes(searchFilter.toLowerCase().trim()) ||
       product.brand.toLowerCase().includes(searchFilter.toLowerCase().trim()) ||
-      product.colors.includes(searchFilter.toLowerCase().trim())
+      product.colors.includes(searchFilter.toLowerCase().trim()) ||
+      product.category.toLowerCase().includes(searchFilter.toLowerCase().trim())
     return isFilteredProduct
   })
 
@@ -16,7 +17,10 @@ export default function Products({ searchFilter }) {
 
   return (
     <section>
-      <h2 id="pageTitle">Produtos</h2>
+      <h2 id="pageTitle">Nossos tênis</h2>
+      {searchFilter && 
+        <p className="filterProps"><b>{FILTERED_PRODUCTS.length} produtos</b> com <b>"{searchFilter}"</b></p>
+      }
       <ul className={filterClassName && 'searching'}>
         {FILTERED_PRODUCTS.map(product => <Card key={product.id} {...product} />)}
       </ul>

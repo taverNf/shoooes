@@ -2,39 +2,52 @@ import { Link } from 'react-router-dom'
 import './Card.css'
 import notFoundImage from '../images/img_notfound.png'
 import { useState } from 'react'
+import { Heart } from 'lucide-react'
 
-export default function Card({ id, brand, name, price, salePrice, isInStock, image }) {
+export default function Card({ id, brand, name, price, salePrice, discountPercentage, isInStock, image }) {
   const priceFormatado = salePrice
     ? salePrice.toString().replace('.', ',')
     : price.toString().replace('.', ',')
 
   const [imageSrc, setImageSrc] = useState(image || notFoundImage)
 
+  const [isFavorite, setIsFavorite] = useState(false)
+
+  function handleToggleFavorite() {
+    setIsFavorite(prev => !prev)
+  }
+
   return (
     <div id="card">
-      <img
-        src={imageSrc}
-        alt={`Imagem do produto ${name}`}
-        onError={() => setImageSrc(notFoundImage)}
-        id="productImg"
-      />
+      <div id="imgContainer">
+        <img
+          src={imageSrc}
+          alt={`Imagem do produto ${name}`}
+          onError={() => setImageSrc(notFoundImage)}
+          id="productImg"
+        />
+        {discountPercentage && <p id="discountPercentage">{discountPercentage}% OFF</p>}
+      </div>
 
       <div id="productDetails">
         <div id="productTitle">
           <h3 id="brand">{brand}</h3>
           <h1 id="model">{name}</h1>
+          {isInStock && 
+            <h2 id="price">R$ {priceFormatado}</h2>
+          }
         </div>
 
         <div id="productActions">
           {isInStock && (
             <>
-              <p id="price" className={salePrice ? 'outlined sale' : 'outlined'}>R$ {priceFormatado}</p>
               <Link to={`/produto/${id}`} id="seeMore">
-                Ver detalhes
+                Ver produto
               </Link>
+              <Heart id="favorite" fill={isFavorite ? "#e7623e" : "#0000"} color={"#e7623e"} onClick={handleToggleFavorite} />
             </>
           )}
-          {!isInStock && <p id="unavailable" className="outlined">Produto sem estoque</p>}
+          {!isInStock && <p id="unavailable" className="outlined">Produto esgotado</p>}
         </div>
       </div>
     </div>

@@ -1,5 +1,3 @@
-// Obs.: a 1ª cor de "colors" é a cor predominante da imagem do produto (nomes de cores do CSS).
-// Só a linha "colors" foi alterada, e cada alteração tem um comentário ao lado.
 export const PRODUCTS_DATA = [
   {
     id: 1,
@@ -27,6 +25,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 499.99,
     salePrice: 399.99,
+    discountPercentage: 20,
     image:
       'https://cadiles.vtexassets.com/arquivos/ids/194074-800-auto?v=638365133447700000&width=800&height=auto&aspect=true',
     colors: ['white', 'black'],
@@ -63,6 +62,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 999.99,
     salePrice: 849.99,
+    discountPercentage: 15,
     image:
       'https://static.nike.com/a/images/w_1280,q_auto,f_auto/c93ab9fe-80ef-47bf-89b8-5610a9482c9a/air-max-90-x-wagyu-black-and-anthracite-ir1979-010-release-date.jpg',
     colors: ['black', 'red', 'grey'], // alterado: 1ª cor = predominante (antes: white)
@@ -99,6 +99,7 @@ export const PRODUCTS_DATA = [
     gender: 'female',
     price: 1299.99,
     salePrice: 1099.99,
+    discountPercentage: 15,
     image:
       'https://cdn.runfree.run/images/products/97/1575/97_255930_1675167025945.png',
     colors: ['navy', 'white'], // alterado: 1ª cor = predominante (antes: pink)
@@ -135,6 +136,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 1099.99,
     salePrice: 899.99,
+    discountPercentage: 18,
     image:
       'https://sportness.com.br/cdn/shop/files/HF4083-901_BL1.png?v=1719336172&width=2048',
     colors: ['beige', 'orange'], // alterado: 1ª cor = predominante (antes: blue)
@@ -152,7 +154,7 @@ export const PRODUCTS_DATA = [
     category: 'basketball',
     gender: 'unisex',
     price: 699.99,
-    salePrice: 599.99,
+    salePrice: null,
     image:
       'https://thedropdate.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F292804%2Fnike-ja-1-day-one.jpg&w=3840&q=100',
     colors: ['lightblue', 'green'], // alterado: 1ª cor = predominante (antes: black)
@@ -207,6 +209,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 399.99,
     salePrice: 329.99,
+    discountPercentage: 18,
     image:
       'https://assets.footlocker.com/is/image/FLDM/KJ4370_03?$tile500jpg$=true&fmt=png-alpha',
     colors: ['white', 'black'],
@@ -243,6 +246,7 @@ export const PRODUCTS_DATA = [
     gender: 'unisex',
     price: 699.99,
     salePrice: 599.99,
+    discountPercentage: 14,
     image:
       'https://juicysneakers.com.br/cdn/shop/files/adidas-campus-00s-wonder-white-1.webp?v=1745376797',
     colors: ['beige', 'green', 'pink'], // alterado: 1ª cor = predominante (antes: grey)
@@ -261,6 +265,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 1299.99,
     salePrice: 999.99,
+    discountPercentage: 23,
     image:
       'https://juicysneakers.com.br/cdn/shop/files/adidas-adizero-evo-sl-black-white_4.webp?v=1763721276',
     colors: ['black', 'white'],
@@ -297,6 +302,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 799.99,
     salePrice: 649.99,
+    discountPercentage: 19,
     image:
       'https://www.sneakerjagers.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F65226%2Fadidas-harden-volume-9-uno.jpg&w=3840&q=75',
     colors: ['silver', 'white'], // alterado: 1ª cor = predominante (antes: black)
@@ -333,6 +339,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 699.99,
     salePrice: 559.99,
+    discountPercentage: 20,
     image:
       'https://thedropdate.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F337435%2Fadidas-trae-young-3-vivid-red.jpg&w=3840&q=100',
     colors: ['red', 'blue'], // alterado: 1ª cor = predominante (antes: white)
@@ -369,6 +376,7 @@ export const PRODUCTS_DATA = [
     gender: 'unisex',
     price: 349.99,
     salePrice: 279.99,
+    discountPercentage: 20,
     image:
       'https://sportime.cdn.magazord.com.br/img/2026/07/produto/124520/pum-397444-pum-397444-07-side-view-01.jpg?ims=fit-in/600x600/filters:fill(white)',
     colors: ['beige', 'black'], // alterado: 1ª cor = predominante (antes: white)
@@ -405,6 +413,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 449.99,
     salePrice: 359.99,
+    discountPercentage: 20,
     image:
       'https://ebbies.co.za/wp-content/uploads/2025/11/puma__pum-404394-01__sideview01-570x570.png',
     colors: ['black', 'navy'], // alterado: 1ª cor = predominante (antes: white)
@@ -441,6 +450,7 @@ export const PRODUCTS_DATA = [
     gender: 'unisex',
     price: 599.99,
     salePrice: 499.99,
+    discountPercentage: 17,
     image:
       'https://newcop.com/cdn/shop/files/newcop-puma-mujer-palermo-premium-black-white-gum-zapatillas-1.png?v=1780227616',
     colors: ['black', 'white', 'cream'], // alterado: 1ª cor = predominante (antes: green)
@@ -477,6 +487,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 799.99,
     salePrice: 639.99,
+    discountPercentage: 20,
     image:
       'https://www.therunnersshop.com/cdn/shop/files/312060_15_sv01.png?v=1788878358&width=1080',
     colors: ['greenyellow', 'black', 'yellow'], // alterado: 1ª cor = predominante (antes: blue)
@@ -513,6 +524,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 799.99,
     salePrice: 639.99,
+    discountPercentage: 20,
     image:
       'https://www.sneakerjagers.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F366620%2Fpuma-mb03-team-regal-red-team-bank-pack.jpg&w=3840&q=75',
     colors: ['red', 'green', 'purple'], // alterado: 1ª cor = predominante (antes: black)
@@ -567,6 +579,7 @@ export const PRODUCTS_DATA = [
     gender: 'female',
     price: 599.99,
     salePrice: 499.99,
+    discountPercentage: 17,
     image:
       'https://www.sneakerjagers.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F387965%2Fnew-balance-480-black-grey.jpg&w=3840&q=100',
     colors: ['black', 'beige'], // alterado: 1ª cor = predominante (antes: white)
@@ -603,6 +616,7 @@ export const PRODUCTS_DATA = [
     gender: 'unisex',
     price: 999.99,
     salePrice: 899.99,
+    discountPercentage: 10,
     image:
       'https://juicysneakers.com.br/cdn/shop/files/new-balance-9060-black-white-1.webp?v=1745281596',
     colors: ['black', 'grey', 'cream'], // alterado: 'black' (predominante) movida p/ 1ª posição
@@ -639,6 +653,7 @@ export const PRODUCTS_DATA = [
     gender: 'female',
     price: 999.99,
     salePrice: 849.99,
+    discountPercentage: 15,
     image:
       'https://newcop.com/cdn/shop/articles/1906-white-black-01_1.webp?v=1792591969',
     colors: ['silver', 'blue'], // alterado: 1ª cor = predominante (antes: white)
@@ -674,7 +689,7 @@ export const PRODUCTS_DATA = [
     category: 'running',
     gender: 'unisex',
     price: 1799.99,
-    salePrice: 1499.99,
+    salePrice: null,
     image:
       'https://thedropdate.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F68034%2Fnew-balance-fuelcell-supercomp-elite-v5-blue.jpg&w=3840&q=100',
     colors: ['navy', 'orange'], // alterado: 1ª cor = predominante (antes: white)
@@ -711,6 +726,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 799.99,
     salePrice: 639.99,
+    discountPercentage: 20,
     image:
       'https://img.area02.com/node/slideshow/m/slides_15002_1706671577312.webp',
     colors: ['deeppink', 'black'], // alterado: 1ª cor = predominante (antes: grey)
@@ -747,6 +763,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 399.99,
     salePrice: 319.99,
+    discountPercentage: 20,
     image:
       'https://i5.walmartimages.com/seo/REEBOK-MENS-Classic-Leather-Unisex-Navy-GY3600-GY3600-from-Stadium-Goods_0ec95309-ba9f-4386-a2e5-0a12ab13e3a9.79a80a9ea37e186708376cb25f5a86cc.png',
     colors: ['navy', 'grey', 'black'], // alterado: 1ª cor = predominante (antes: white)
@@ -783,6 +800,7 @@ export const PRODUCTS_DATA = [
     gender: 'unisex',
     price: 999.99,
     salePrice: 849.99,
+    discountPercentage: 15,
     image:
       'https://thedropdate.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F384065%2Fbeams-x-reebok-instapump-fury-94-white-pure-grey.jpg&w=3840&q=100',
     colors: ['silver', 'white'], // alterado: 1ª cor = predominante (antes: black)
@@ -819,6 +837,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 499.99,
     salePrice: 399.99,
+    discountPercentage: 20,
     image:
       'https://www.sneakerjagers.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F416390%2Freebok-workout-plus-brown.jpg&w=3840&q=100',
     colors: ['saddlebrown', 'grey'], // alterado: 1ª cor = predominante (antes: white)
@@ -837,6 +856,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 499.99,
     salePrice: 399.99,
+    discountPercentage: 20,
     image:
       'https://i5.walmartimages.com/seo/REEBOK-WOMENS-Floatride-Energy-5-Adventure-WMNS-Green-HQ9062-from-Stadium-Goods_145de8b9-f54e-45d3-be0f-0f3a8476c6b6.a1a41d33f99aa8cc22ca19accc3656ff.png',
     colors: ['lightgrey', 'blue'], // alterado: 1ª cor = predominante (antes: black)
@@ -872,6 +892,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 999.99,
     salePrice: 849.99,
+    discountPercentage: 15,
     image:
       'https://thedropdate.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F271780%2Freebok-answer-iv-core-black.jpg&w=3840&q=75',
     colors: ['black', 'gold'],
@@ -925,6 +946,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 799.99,
     salePrice: 679.99,
+    discountPercentage: 15,
     image:
       'https://img.area02.com/node/slideshow/m/slides_12895_1693362689372.webp',
     colors: ['lightsteelblue', 'blue'], // alterado: 1ª cor = predominante (antes: grey)
@@ -961,6 +983,7 @@ export const PRODUCTS_DATA = [
     gender: 'unisex',
     price: 1099.99,
     salePrice: 949.99,
+    discountPercentage: 14,
     image:
       'https://cdn.shopify.com/s/files/1/2358/2817/files/asics-gel-kayano-14-cream-black-metallic-plum-1.png?v=1686821983',
     colors: ['silver', 'white', 'blue'],
@@ -997,6 +1020,7 @@ export const PRODUCTS_DATA = [
     gender: 'unisex',
     price: 899.99,
     salePrice: 769.99,
+    discountPercentage: 14,
     image:
       'https://newcop.com/cdn/shop/files/newcop-asics-gel-nyc-graphite-grey-black-zapatillas-1.webp?height=1500&v=1780228509',
     colors: ['black', 'cream', 'grey'], // alterado: 'black' (predominante) movida p/ 1ª posição
@@ -1015,6 +1039,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 1399.99,
     salePrice: 1099.99,
+    discountPercentage: 21,
     image:
       'https://assets.footlocker.com/is/image/FLDM/2B753702_02?$tile500jpg$=true&fmt=png-alpha',
     colors: ['thistle', 'blue'], // alterado: 1ª cor = predominante (antes: black)
@@ -1051,6 +1076,7 @@ export const PRODUCTS_DATA = [
     gender: 'male',
     price: 799.99,
     salePrice: 649.99,
+    discountPercentage: 19,
     image:
       'https://thedropdate.com/_next/image?url=https%3A%2F%2Fstatic.clickwire.io%2F64135%2Fasics-gel-nyc-20-umeboshi-moonrock.jpg&w=3840&q=100',
     colors: ['beige', 'orange'], // alterado: 1ª cor = predominante (antes: grey)
@@ -1083,16 +1109,45 @@ export const PRODUCTS_DATA = [
 
 export const CHARACTERS = {
   letters: [
-    ..."abcdefghijklmnopqrstuvwxyz".split(""),
-    ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
+    ...'abcdefghijklmnopqrstuvwxyz'.split(''),
+    ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
   ],
 
-  numbers: "0123456789".split(""),
+  numbers: '0123456789'.split(''),
 
   special: [
-    " ",
-    "`", "~", "!", "@", "#", "$", "%", "^", "&", "*",
-    "(", ")", "-", "_", "=", "+", "[", "]", "{", "}", "\\", "|",
-    ";", ":", "'", "\"", ",", ".", "<", ">", "/", "?",
+    ' ',
+    '`',
+    '~',
+    '!',
+    '@',
+    '#',
+    '$',
+    '%',
+    '^',
+    '&',
+    '*',
+    '(',
+    ')',
+    '-',
+    '_',
+    '=',
+    '+',
+    '[',
+    ']',
+    '{',
+    '}',
+    '\\',
+    '|',
+    ';',
+    ':',
+    "'",
+    '"',
+    ',',
+    '.',
+    '<',
+    '>',
+    '/',
+    '?',
   ],
 }
