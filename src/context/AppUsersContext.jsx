@@ -40,8 +40,6 @@ export const AppUsersProvider = ({ children }) => {
     currAppUsers.splice(currUserIndex, 1)
     currAppUsers.push(currentUser)
     setAppUsers(currAppUsers)
-    console.log(currentUser)
-    console.log(currAppUsers)
   }
 
   function handleCreateUser(username, email, password) {

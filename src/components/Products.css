@@ -4,9 +4,110 @@ section {
   padding: 0 48px;
 }
 
+#filterBar {
+  margin-top: 16px;
+  width: 100%;
+  
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 h2 {
   font-size: 32px;
   color: #333;
+}
+
+#searchBox {
+  position: relative;
+  
+  width: 325px;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px #333 solid;
+  border-radius: 8px;
+
+  overflow: hidden;
+  transition: border-color 0.5s;
+
+  & #searchInput {
+    width: 100%;
+    padding: 0.5rem 1rem;
+
+    font-size: 1.25rem;
+
+    background-color: transparent;
+    border: none;
+    outline: none;
+
+    transition: background-color 0.5s;
+
+    &::placeholder {
+      color: #7779;
+      transition: color 0.5s;
+    }
+  }
+
+  & .icon {
+    height: 44px;
+    width: 44px;
+    padding: 12px;
+
+    background-color: #333;
+
+    cursor: pointer;
+    transition: background-color 0.5s;
+  }
+
+  &:hover {
+    border-color: #000;
+
+    & .icon {
+      background-color: #000;
+    }
+
+    & #searchInput {
+      background-color: #fff;
+
+      &::placeholder {
+        color: #aaa;
+      }
+    }
+  }
+
+  &:has(#searchInput:focus) {
+    border-color: #000;
+
+    & .icon {
+      background-color: #000;
+    }
+
+    & #searchInput {
+      background-color: #fff;
+
+      &::placeholder {
+        color: #aaa;
+      }
+    }
+  }
+}
+
+#clearBtn {
+  margin-left: 10px;
+
+  background-color: transparent;
+  color: #aaa;
+  border: none;
+  outline: none;
+
+  cursor: pointer;
+  transition: color 0.5s;
+
+  &:hover {
+    color: #777;
+  }
 }
 
 .filterProps {
