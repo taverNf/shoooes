@@ -7,6 +7,7 @@ import { Search, X } from "lucide-react"
 export default function Products() {
   const [searchFilter, setSearchFilter] = useState('')
   const [searchText, setSearchText] = useState('')
+  const [sectionDisplayed, setSectionDisplayed] = useState('all')
 
   function handleSearch(search) {
     setSearchFilter(search)
@@ -15,6 +16,11 @@ export default function Products() {
   function handleClearSearch() {
     setSearchText('')
     handleSearch('')
+  }
+
+  function handleSwitchSection() {
+    const targetSection = sectionDisplayed === 'all' ? 'favorited' : 'all'
+    setSectionDisplayed(targetSection)
   }
 
   const FILTERED_PRODUCTS = PRODUCTS_DATA.filter((product) => {
@@ -32,7 +38,14 @@ export default function Products() {
   return (
     <section>
       <nav id="filterBar">
-        <h2 id="pageTitle">Nossos tênis</h2>
+        <div id="leftInfo">
+          <h2 id="pageTitle">Nossos tênis</h2>
+          <div id="switchSectionBox">
+            <button className={`switchSectionButton ${sectionDisplayed === 'all' && 'active'}`} onClick={handleSwitchSection}>Todos <span>{FILTERED_PRODUCTS.length}</span></button>
+            <button className={`switchSectionButton ${sectionDisplayed === 'favorited' && 'active'}`} onClick={handleSwitchSection}>Favoritos <span>23</span></button>
+            <button className="switchSectionButton disabled">Favoritos <span>0</span></button>
+          </div>
+        </div>
         <div id="searchBox">
           {searchFilter &&
             <X id="clearBtn" onClick={handleClearSearch} />
