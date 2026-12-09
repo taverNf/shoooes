@@ -93,7 +93,7 @@ export const AppUsersProvider = ({ children }) => {
 
   function handleLogout() {
     const confirmed = confirm("deseja sair sua conta?")
-    if (confirmed) { alert(`até mais, ${currentUser.username}!`); setCurrentUser(null); return }
+    if (confirmed) { alert(`até mais, ${currentUser.username}!`); setCurrentUser(null); location.reload(); return }
   }
 
   function handleAddToCart(reqProduct) {

@@ -17,7 +17,7 @@ export default function Card({ id, brand, name, price, salePrice, discountPercen
   const isFavorite = currentUser && currentUser.favorites.includes(id)
 
   function handleToggleFavorite() {
-    console.log(isFavorite)
+    if (!currentUser) {alert('entre em uma conta para favoritar esse produto')}
     handleFavoriteProduct(id)
   }
 

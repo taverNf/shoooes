@@ -23,7 +23,9 @@ export default function ProductDetails() {
   const [imageSrc, setImageSrc] = useState(product.image || notFoundImage)
   
   // CONSTANTES
-  const { currentUser, handleAddToCart } = useContext(AppUsersContext)
+  const { currentUser, handleAddToCart, handleFavoriteProduct } = useContext(AppUsersContext)
+
+  const isFavorite = currentUser && currentUser.favorites.includes(product.id)
 
   const stars = Array(Math.round(product.rating)).fill("#ffcc4a")
   const greyStars = Array(Math.round(5 - stars.length)).fill("#ccc")
@@ -61,6 +63,10 @@ export default function ProductDetails() {
   function handleClickAddToCart() {
     if (currentUser) { handleAddToCart(productProperty); return }
     if (!currentUser) { alert('entre em uma conta para continuar sua compra'); return }
+  }
+
+  function handleToggleFavorite() {
+    handleFavoriteProduct(product.id)
   }
 
   // INTERFACE
@@ -138,7 +144,7 @@ export default function ProductDetails() {
 
           <div id="actionsBox">
             <button id="addToCart" onClick={() => handleClickAddToCart()}><ShoppingCart color={"#fff"} /> Adicionar ao carrinho</button>
-            <button id="favorite"><Heart color={"#333"} /> Favoritar item</button>
+            <button id="favorite" className={isFavorite && 'active'} onClick={handleToggleFavorite}><Heart className="icon" fill={isFavorite ? '#333' : '#0000'} /> {isFavorite ? 'Remover dos favoritos' : 'Favoritar produto'}</button>
           </div>
 
         </section>

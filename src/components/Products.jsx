@@ -11,21 +11,32 @@ export default function Products() {
   const [sectionDisplayed, setSectionDisplayed] = useState('all')
 
   const { currentUser } = useContext(AppUsersContext)
-
+  
   function handleSearch(search) {
     setSearchFilter(search)
   }
-
+  
   function handleClearSearch() {
     setSearchText('')
     handleSearch('')
   }
-
+  
   function handleSwitchSection(targetSection) {
     setSectionDisplayed(targetSection)
   }
-
+  
   const favoritesLength = currentUser ? currentUser.favorites.length : 0
+  
+  const FAVORITED_PRODUCTS = []
+  
+  if (currentUser) {
+    for (const itemId of currentUser.favorites) {
+      const itemData = PRODUCTS_DATA.find(product => product.id === itemId)
+      if (itemData) {
+        FAVORITED_PRODUCTS.push(itemData)
+      }
+    }
+  }
 
   const FILTERED_PRODUCTS = PRODUCTS_DATA.filter(product => {
     if (!searchFilter) {
@@ -87,10 +98,24 @@ export default function Products() {
           <b>{FILTERED_PRODUCTS.length} produtos</b> com <b>"{searchFilter}"</b>
         </p>
       )}
+
       <ul className={filterClassName && 'searching'}>
-        {FILTERED_PRODUCTS.map(product => (
-          <Card key={product.id} {...product} />
-        ))}
+        {sectionDisplayed === 'all' &&
+          FILTERED_PRODUCTS.map(product => (
+            <Card key={product.id} {...product} />
+          ))
+        }
+        {(sectionDisplayed === 'favorites' && favoritesLength > 0) &&
+          FAVORITED_PRODUCTS.map(product => (
+            <Card key={product.id} {...product} />
+          ))
+        }
+        {(sectionDisplayed === 'favorites' && favoritesLength === 0) &&
+          <p id="productsLoadingError">Lista de favoritos vazia. <span onClick={() => handleSwitchSection('all')}>Clique aqui para continuar a navegação.</span></p>
+        }
+        {sectionDisplayed !== ('all' && 'favorites') &&
+          <p id="productsLoadingError">Algo deu errado! <br/> Recarregue a página ou <span onClick={() => handleSwitchSection('all')}>clique aqui para continuar a navegação.</span></p>
+        }
       </ul>
     </section>
   )
