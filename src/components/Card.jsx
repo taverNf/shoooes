@@ -1,20 +1,24 @@
 import { Link } from 'react-router-dom'
 import './Card.css'
 import notFoundImage from '../images/img_notfound.png'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Heart } from 'lucide-react'
+import { AppUsersContext } from '../context/AppUsersContext'
 
 export default function Card({ id, brand, name, price, salePrice, discountPercentage, isInStock, image }) {
+  const { currentUser, handleFavoriteProduct } = useContext(AppUsersContext)
+
   const priceFormatado = salePrice
     ? salePrice.toString().replace('.', ',')
     : price.toString().replace('.', ',')
 
   const [imageSrc, setImageSrc] = useState(image || notFoundImage)
 
-  const [isFavorite, setIsFavorite] = useState(false)
+  const isFavorite = currentUser && currentUser.favorites.includes(id)
 
   function handleToggleFavorite() {
-    setIsFavorite(prev => !prev)
+    console.log(isFavorite)
+    handleFavoriteProduct(id)
   }
 
   return (

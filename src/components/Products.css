@@ -41,9 +41,9 @@ h2 {
   font-size: 16px;
   font-weight: 400;
 
-  color: #333;
-  background-color: #f5f5f5;
-  border: 1px solid transparent;
+  color: #666;
+  background-color: #fafafa;
+  border: 1px solid #999;
   border-radius: 38px;
 
   cursor: pointer;
@@ -61,11 +61,14 @@ h2 {
 
     background-color: #ddd;
     border-radius: 26px;
+
+    transition: background-color .5s, color .5s;
   }
 
   &.active {
     border-color: #333;
     background-color: #fff;
+    color: #333;
     font-weight: 500;
 
     & span {
@@ -77,26 +80,27 @@ h2 {
     }
   }
 
-  &.disabled {
+  &[disabled] {
     color: #999;
-    background-color: #eee;
-    border: none;
+    background-color: #f5f5f5;
+    border-color: transparent;
     
     cursor: default;
-
+    
     & span {
       background-color: #ddd;
     }
     
     &:hover {
       color: #999;
-      background-color: #eee;
+      background-color: #f5f5f5;
+      border-color: transparent;
     }
   }
 
   &:hover {
-    border-color: #999;
-    background-color: #fafafa;
+    border-color: #666;
+    background-color: #fff;
   }
 }
 

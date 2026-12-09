@@ -25,7 +25,7 @@ export const AppUsersProvider = ({ children }) => {
           ],
         totalPrice: 67.67
       }
-      favorited: [ 28, 04 ] // id do produto
+      favorites: [ 28, 04 ] // id do produto
     }
   */
 
@@ -135,5 +135,18 @@ export const AppUsersProvider = ({ children }) => {
     setCurrentUser({ ...currentUser, cart: { items: [], totalPrice: 0 } })
   }
 
-  return <AppUsersContext.Provider value={{ currentUser, appUsers, handleCreateUser, handleLogin, handleLogout, handleAddToCart, handleRemoveFromCart, handlePayCart }} >{children}</AppUsersContext.Provider>
+  function handleFavoriteProduct(productId) {
+    const currentFavorites = [...currentUser.favorites]
+
+    if (currentFavorites.includes(productId)) {
+      const productIndex = currentFavorites.indexOf(productId)
+      currentFavorites.splice(productIndex, 1)
+    } else {
+      currentFavorites.push(productId)
+    }
+
+    setCurrentUser({ ...currentUser, favorites: currentFavorites })
+  }
+
+  return <AppUsersContext.Provider value={{ currentUser, appUsers, handleCreateUser, handleLogin, handleLogout, handleAddToCart, handleRemoveFromCart, handlePayCart, handleFavoriteProduct }} >{children}</AppUsersContext.Provider>
 }
