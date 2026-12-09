@@ -43,7 +43,7 @@ export default function Header() {
           {currentUser &&
               <div id="user" onClick={handleToggleOptions}>
                 <p className="username">{currentUser.username}</p>
-                <User strokeWidth={1.25} color={'#333'} className="icon" />
+                <User strokeWidth={1.5} className="icon" />
                 {showingOptions &&
                   <div id="userOptions">
                     <button id="logout" onClick={handleCallLogout}>Sair</button>

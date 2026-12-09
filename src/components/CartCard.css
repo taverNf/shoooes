@@ -58,16 +58,11 @@
   padding: 5px 0;
 
   background-color: transparent;
-  border: 1px solid transparent;
   border-radius: 12px;
 
   cursor: pointer;
-  transition:
-    background-color 0.5s,
-    border-color 0.5s;
-
+  transition: background-color 0.5s;
   &:hover {
     background-color: #de505011;
-    border-color: #de5050;
   }
 }

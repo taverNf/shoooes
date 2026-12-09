@@ -44,7 +44,7 @@ export default function Card({ id, brand, name, price, salePrice, discountPercen
               <Link to={`/produto/${id}`} id="seeMore">
                 Ver produto
               </Link>
-              <Heart id="favorite" fill={isFavorite ? "#e7623e" : "#0000"} color={"#e7623e"} onClick={handleToggleFavorite} />
+              <Heart id="favorite" strokeWidth={1.5} fill={isFavorite ? "#e7623e" : "#0000"} color={"#e7623e"} onClick={handleToggleFavorite} />
             </>
           )}
           {!isInStock && <p id="unavailable" className="outlined">Produto esgotado</p>}

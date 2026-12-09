@@ -15,7 +15,6 @@ export const PRODUCTS_DATA = [
     rating: 4.8,
     reviewCount: 2314,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 2,
@@ -34,7 +33,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 872,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 3,
@@ -52,7 +50,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 1840,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 4,
@@ -71,7 +68,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 1523,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 5,
@@ -89,7 +85,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 964,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 6,
@@ -108,7 +103,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 411,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 7,
@@ -126,7 +120,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 318,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 8,
@@ -145,7 +138,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 256,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 9,
@@ -163,7 +155,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 187,
     isInStock: false,
-    isFavorite: false,
   },
   {
     id: 10,
@@ -181,7 +172,6 @@ export const PRODUCTS_DATA = [
     rating: 4.3,
     reviewCount: 402,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 11,
@@ -199,7 +189,6 @@ export const PRODUCTS_DATA = [
     rating: 4.8,
     reviewCount: 3120,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 12,
@@ -218,7 +207,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 1205,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 13,
@@ -236,7 +224,6 @@ export const PRODUCTS_DATA = [
     rating: 4.8,
     reviewCount: 2745,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 14,
@@ -255,7 +242,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 1632,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 15,
@@ -274,7 +260,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 1788,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 16,
@@ -292,7 +277,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 502,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 17,
@@ -311,7 +295,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 276,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 18,
@@ -329,7 +312,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 349,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 19,
@@ -348,7 +330,6 @@ export const PRODUCTS_DATA = [
     rating: 4.3,
     reviewCount: 198,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 20,
@@ -366,7 +347,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 231,
     isInStock: false,
-    isFavorite: false,
   },
   {
     id: 21,
@@ -385,7 +365,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 1450,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 22,
@@ -403,7 +382,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 988,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 23,
@@ -422,7 +400,6 @@ export const PRODUCTS_DATA = [
     rating: 4.3,
     reviewCount: 603,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 24,
@@ -440,7 +417,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 2012,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 25,
@@ -459,7 +435,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 876,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 26,
@@ -477,7 +452,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 534,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 27,
@@ -496,7 +470,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 721,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 28,
@@ -514,7 +487,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 309,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 29,
@@ -533,7 +505,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 412,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 30,
@@ -551,7 +522,6 @@ export const PRODUCTS_DATA = [
     rating: 4.3,
     reviewCount: 164,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 31,
@@ -569,7 +539,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 2890,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 32,
@@ -588,7 +557,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 744,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 33,
@@ -606,7 +574,6 @@ export const PRODUCTS_DATA = [
     rating: 4.8,
     reviewCount: 2105,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 34,
@@ -625,7 +592,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 1377,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 35,
@@ -643,7 +609,6 @@ export const PRODUCTS_DATA = [
     rating: 4.8,
     reviewCount: 923,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 36,
@@ -662,7 +627,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 678,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 37,
@@ -680,7 +644,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 447,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 38,
@@ -698,7 +661,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 215,
     isInStock: false,
-    isFavorite: false,
   },
   {
     id: 39,
@@ -716,7 +678,6 @@ export const PRODUCTS_DATA = [
     rating: 4.3,
     reviewCount: 156,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 40,
@@ -735,7 +696,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 188,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 41,
@@ -753,7 +713,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 2234,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 42,
@@ -772,7 +731,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 1566,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 43,
@@ -790,7 +748,6 @@ export const PRODUCTS_DATA = [
     rating: 4.3,
     reviewCount: 489,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 44,
@@ -809,7 +766,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 322,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 45,
@@ -827,7 +783,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 410,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 46,
@@ -846,7 +801,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 267,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 47,
@@ -865,7 +819,6 @@ export const PRODUCTS_DATA = [
     rating: 4.2,
     reviewCount: 536,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 48,
@@ -882,7 +835,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 603,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 49,
@@ -901,7 +853,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 244,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 50,
@@ -918,7 +869,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 138,
     isInStock: false,
-    isFavorite: false,
   },
   {
     id: 51,
@@ -936,7 +886,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 702,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 52,
@@ -955,7 +904,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 398,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 53,
@@ -973,7 +921,6 @@ export const PRODUCTS_DATA = [
     rating: 4.4,
     reviewCount: 211,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 54,
@@ -992,7 +939,6 @@ export const PRODUCTS_DATA = [
     rating: 4.8,
     reviewCount: 1288,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 55,
@@ -1010,7 +956,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 934,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 56,
@@ -1029,7 +974,6 @@ export const PRODUCTS_DATA = [
     rating: 4.6,
     reviewCount: 577,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 57,
@@ -1048,7 +992,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 645,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 58,
@@ -1066,7 +1009,6 @@ export const PRODUCTS_DATA = [
     rating: 4.7,
     reviewCount: 812,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 59,
@@ -1085,7 +1027,6 @@ export const PRODUCTS_DATA = [
     rating: 4.5,
     reviewCount: 530,
     isInStock: true,
-    isFavorite: false,
   },
   {
     id: 60,
@@ -1103,7 +1044,6 @@ export const PRODUCTS_DATA = [
     rating: 4.8,
     reviewCount: 267,
     isInStock: true,
-    isFavorite: false,
   },
 ]
 
