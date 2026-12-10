@@ -26,8 +26,10 @@ export default function Products() {
   }
   
   const favoritesLength = currentUser ? currentUser.favorites.length : 0
+  let favoritesFilteredLength = 0
   
   const FAVORITED_PRODUCTS = []
+  let filteredLength = 0
   
   if (currentUser) {
     for (const itemId of currentUser.favorites) {
@@ -40,13 +42,26 @@ export default function Products() {
 
   const FILTERED_PRODUCTS = PRODUCTS_DATA.filter(product => {
     if (!searchFilter) {
+      filteredLength = 60
       return product
     }
+
     const isFilteredProduct =
       product.name.toLowerCase().includes(searchFilter.toLowerCase().trim()) ||
-      product.brand.toLowerCase().includes(searchFilter.toLowerCase().trim()) ||
-      product.colors.includes(searchFilter.toLowerCase().trim()) ||
-      product.category.toLowerCase().includes(searchFilter.toLowerCase().trim())
+      product.brand.toLowerCase().includes(searchFilter.toLowerCase().trim())
+
+    if (!isFilteredProduct) return
+
+    filteredLength++
+    
+    const isFavoriteProduct = isFilteredProduct && currentUser.favorites.includes(product.id)
+    
+    if (isFavoriteProduct) { favoritesFilteredLength++ }
+
+    if (sectionDisplayed === 'favorites') {
+      return isFavoriteProduct
+    }
+    
     return isFilteredProduct
   })
 
@@ -63,14 +78,14 @@ export default function Products() {
               onClick={() => handleSwitchSection('all')}
               disabled={FILTERED_PRODUCTS.length === 0}
             >
-              Todos <span>{FILTERED_PRODUCTS.length}</span>
+              Todos <span>{filteredLength}</span>
             </button>
             <button
               className={`switchSectionButton ${sectionDisplayed === 'favorites' ? 'active' : 'disabled'}`}
               onClick={() => handleSwitchSection('favorites')}
               disabled={favoritesLength === 0}
             >
-              Favoritos <span>{favoritesLength}</span>
+              Favoritos <span>{favoritesFilteredLength === 0 && !searchFilter ? favoritesLength : favoritesFilteredLength}</span>
             </button>
           </div>
         </div>
@@ -78,7 +93,7 @@ export default function Products() {
           {searchFilter && <X id="clearBtn" onClick={handleClearSearch} />}
           <input
             type="text"
-            placeholder="Pesquise alguma coisa"
+            placeholder="Pesquise por nome ou marca"
             id="searchInput"
             value={searchText}
             onChange={e => setSearchText(e.target.value)}
@@ -95,17 +110,17 @@ export default function Products() {
 
       {searchFilter && (
         <p className="filterProps">
-          <b>{FILTERED_PRODUCTS.length} produtos</b> com <b>"{searchFilter}"</b>
+          <b>{FILTERED_PRODUCTS.length} produto{FILTERED_PRODUCTS.length !== 1 && 's'}</b> com <b>"{searchFilter}"</b>
         </p>
       )}
 
       <ul className={filterClassName && 'searching'}>
-        {sectionDisplayed === 'all' &&
+        {(sectionDisplayed === 'all' || searchFilter) &&
           FILTERED_PRODUCTS.map(product => (
             <Card key={product.id} {...product} />
           ))
         }
-        {(sectionDisplayed === 'favorites' && favoritesLength > 0) &&
+        {((sectionDisplayed === 'favorites' && favoritesLength > 0) && !searchFilter) &&
           FAVORITED_PRODUCTS.map(product => (
             <Card key={product.id} {...product} />
           ))
@@ -113,7 +128,7 @@ export default function Products() {
         {(sectionDisplayed === 'favorites' && favoritesLength === 0) &&
           <p id="productsLoadingError">Lista de favoritos vazia. <span onClick={() => handleSwitchSection('all')}>Clique aqui para continuar a navegação.</span></p>
         }
-        {sectionDisplayed !== ('all' && 'favorites') &&
+        {(sectionDisplayed !== 'all' && sectionDisplayed !== 'favorites' && !searchFilter) &&
           <p id="productsLoadingError">Algo deu errado! <br/> Recarregue a página ou <span onClick={() => handleSwitchSection('all')}>clique aqui para continuar a navegação.</span></p>
         }
       </ul>
